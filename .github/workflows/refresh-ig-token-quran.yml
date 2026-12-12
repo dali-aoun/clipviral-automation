@@ -24,7 +24,10 @@ jobs:
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
-          R=$(curl -s "https://graph.facebook.com/v21.0/oauth/access_token?grant_type=fb_exchange_token&client_id=${FB_APP_ID}&client_secret=${FB_APP_SECRET}&fb_exchange_token=${OLD}")
+          case "$OLD" in
+            IG*) R=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${OLD}") ;;
+            *)   R=$(curl -s "https://graph.facebook.com/v21.0/oauth/access_token?grant_type=fb_exchange_token&client_id=${FB_APP_ID}&client_secret=${FB_APP_SECRET}&fb_exchange_token=${OLD}") ;;
+          esac
           NEW=$(echo "$R" | python3 -c "import sys,json; print(json.load(sys.stdin).get('access_token',''))")
           if [ -z "$NEW" ]; then echo "Refresh failed (token details not printed)"; exit 1; fi
           echo "$NEW" | gh secret set IG_DALEEL_TOKEN -R "${{ github.repository }}"

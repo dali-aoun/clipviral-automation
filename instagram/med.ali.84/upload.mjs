@@ -21,6 +21,8 @@ const env  = loadEnv(join(ROOT, ".env"));
 
 const IG_TOKEN   = env.IG_DALEEL_TOKEN;
 const IG_USER_ID = env.IG_DALEEL_USER_ID;
+// Instagram Login tokens start with "IG" and use graph.instagram.com; Facebook Login tokens (EAA...) use graph.facebook.com.
+const GRAPH = IG_TOKEN && IG_TOKEN.startsWith("IG") ? "https://graph.instagram.com/v21.0" : "https://graph.facebook.com/v21.0";
 const CLIPS_DIR  = env.DALEEL_CLIPS_DIR;
 
 if (!IG_TOKEN || !IG_USER_ID) {
@@ -78,7 +80,7 @@ async function uploadVideo(filePath) {
 }
 
 async function igPost(videoUrl, caption) {
-  const base = `https://graph.facebook.com/v21.0/${IG_USER_ID}`;
+  const base = `${GRAPH}/${IG_USER_ID}`;
 
   console.log("  Creating Instagram container...");
   const cRes = await fetch(`${base}/media`, {
@@ -94,7 +96,7 @@ async function igPost(videoUrl, caption) {
   let status = "IN_PROGRESS";
   for (let i = 0; i < 30 && status !== "FINISHED"; i++) {
     await sleep(10000);
-    const s = await (await fetch(`https://graph.facebook.com/v21.0/${container.id}?fields=status_code&access_token=${IG_TOKEN}`)).json();
+    const s = await (await fetch(`${GRAPH}/${container.id}?fields=status_code&access_token=${IG_TOKEN}`)).json();
     status = s.status_code;
     process.stdout.write(`\r  Status: ${status} (${i + 1}/30)  `);
     if (status === "ERROR") throw new Error(`Processing error: ${JSON.stringify(s)}`);
@@ -110,7 +112,7 @@ async function igPost(videoUrl, caption) {
   })).json();
   if (!pub.id) throw new Error(`Publish failed: ${JSON.stringify(pub)}`);
 
-  const media = await (await fetch(`https://graph.facebook.com/v21.0/${pub.id}?fields=permalink&access_token=${IG_TOKEN}`)).json();
+  const media = await (await fetch(`${GRAPH}/${pub.id}?fields=permalink&access_token=${IG_TOKEN}`)).json();
   return media.permalink || `https://www.instagram.com/reel/${pub.id}/`;
 }
 
