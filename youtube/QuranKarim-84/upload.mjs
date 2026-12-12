@@ -86,7 +86,7 @@ async function main() {
     part: ["snippet", "status"],
     requestBody: {
       snippet: { title: clip.title, description: clip.description, tags: clip.tags, categoryId: "22", defaultLanguage: "ar" },
-      status:  { privacyStatus: "public", selfDeclaredMadeForKids: false },
+      status:  { privacyStatus: process.env.YT_PRIVACY || "public", selfDeclaredMadeForKids: false },
     },
     media: { body: createReadStream(uploadPath) },
   }, {

@@ -18,6 +18,9 @@ on:
       date:
         description: 'Clip date YYYY-MM-DD (empty = today, Zurich)'
         required: false
+      privacy:
+        description: 'YouTube only: public (default), unlisted or private (for tests)'
+        default: 'public'
       dry_run:
         description: 'true = only pick and download the clip, do not publish'
         default: 'true'
@@ -36,6 +39,7 @@ jobs:
     timeout-minutes: 30
     env:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+      YT_PRIVACY: ${{ github.event_name == 'workflow_dispatch' && inputs.privacy || 'public' }}
       PICK_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.date || '' }}
       GH_TOKEN: ${{ github.token }}
     steps:
