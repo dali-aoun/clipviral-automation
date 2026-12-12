@@ -1,0 +1,39 @@
+name: Refresh Instagram token (med.ali.84)
+
+# Weekly refresh keeps the ~60-day token alive. Needs the secrets FB_APP_ID, FB_APP_SECRET and
+# GH_PAT (a personal access token allowed to write this repo's secrets; GITHUB_TOKEN cannot).
+# A refresh only works while the token is still valid: if it has already expired, generate a new
+# one by hand once (see quran/README.md); this workflow then keeps it alive.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exchange and store the new token
+        env:
+          OLD: ${{ secrets.IG_DALEEL_TOKEN }}
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          R=$(curl -s "https://graph.facebook.com/v21.0/oauth/access_token?grant_type=fb_exchange_token&client_id=${FB_APP_ID}&client_secret=${FB_APP_SECRET}&fb_exchange_token=${OLD}")
+          NEW=$(echo "$R" | python3 -c "import sys,json; print(json.load(sys.stdin).get('access_token',''))")
+          if [ -z "$NEW" ]; then echo "Refresh failed (token details not printed)"; exit 1; fi
+          echo "$NEW" | gh secret set IG_DALEEL_TOKEN -R "${{ github.repository }}"
+          echo "Token refreshed"
+
+      - name: Open an issue if the refresh failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create -R "${{ github.repository }}" --title "Instagram token refresh failed" \
+            --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Generate a new token by hand (quran/README.md) before Instagram posting stops."

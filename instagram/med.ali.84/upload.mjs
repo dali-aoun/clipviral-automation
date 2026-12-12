@@ -132,11 +132,10 @@ async function main() {
 
   const voicedPath = filePath.replace(/\.(mov|mp4)$/i, "_voiced.mp4");
   const voiceScript = join(dirname(fileURLToPath(import.meta.url)), "voiceover.py");
-  console.log("  Adding Arabic voiceover...");
-  execSync(`python "${voiceScript}" ${clipNum + 1} "${filePath}" "${voicedPath}"`, { stdio: "inherit" });
+  if (campaignName === "daleel") execSync(`python "${voiceScript}" ${clipNum + 1} "${filePath}" "${voicedPath}"`, { stdio: "inherit" });
   const uploadPath = existsSync(voicedPath) ? voicedPath : filePath;
 
-  const publicUrl = await uploadVideo(uploadPath);
+  const publicUrl = clip.url || await uploadVideo(uploadPath);
 
   if (uploadPath !== filePath && existsSync(voicedPath)) unlinkSync(voicedPath);
   const postUrl   = await igPost(publicUrl, clip.caption);

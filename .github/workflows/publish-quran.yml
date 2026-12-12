@@ -1,0 +1,108 @@
+name: Quran verse clip (daily, Instagram + YouTube)
+
+# Not active until pushed. UTC times = Europe/Zurich winter time (UTC+1); after the clocks change
+# (late March) move every cron one hour earlier.
+# Each platform has a MAIN run and a BACKUP run 3 hours later. The backup does nothing when the
+# main run already published (quran/published.json), and publishes the missed clip when it did not.
+on:
+  schedule:
+    - cron: '0 9 * * *'    # Instagram main (10:00)
+    - cron: '0 12 * * *'   # Instagram backup (13:00)
+    - cron: '0 15 * * *'   # YouTube main (16:00)
+    - cron: '0 18 * * *'   # YouTube backup (19:00)
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'ig or yt'
+        required: true
+      date:
+        description: 'Clip date YYYY-MM-DD (empty = today, Zurich)'
+        required: false
+      dry_run:
+        description: 'true = only pick and download the clip, do not publish'
+        default: 'true'
+
+permissions:
+  contents: write   # commit published.json
+  issues: write     # open an issue (GitHub emails you) when a publish fails
+
+concurrency:
+  group: quran-publish   # runs one after another, never two commits at once
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+      PICK_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.date || '' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+
+      - name: Work out the platform
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then P="${{ inputs.platform }}"
+          else case "${{ github.event.schedule }}" in
+            "0 9 * * *"|"0 12 * * *") P=ig ;; *) P=yt ;; esac
+          fi
+          echo "PLATFORM=$P" >> "$GITHUB_ENV"
+
+      - name: Pick today's clip
+        id: clip
+        run: node quran/pick.mjs | tee -a "$GITHUB_OUTPUT"
+
+      - name: Download clip
+        if: steps.clip.outputs.SKIP == '0'
+        run: |
+          mkdir -p /tmp/clips
+          curl -fL --retry 3 -o "/tmp/clips/${{ steps.clip.outputs.FILE }}" "${{ steps.clip.outputs.URL }}"
+
+      - name: Publish (3 attempts, waits 2 then 4 minutes between them)
+        if: steps.clip.outputs.SKIP == '0' && env.DRY_RUN != 'true'
+        env:
+          IG_DALEEL_TOKEN: ${{ secrets.IG_DALEEL_TOKEN }}
+          IG_DALEEL_USER_ID: ${{ secrets.IG_DALEEL_USER_ID }}
+          YT_QURANKARIM_CREDENTIALS: ${{ secrets.YT_QURANKARIM_CREDENTIALS }}
+          YT_QURANKARIM_TOKEN: ${{ secrets.YT_QURANKARIM_TOKEN }}
+        run: |
+          NUM=${{ steps.clip.outputs.NUM }}
+          if [ "$PLATFORM" = "ig" ]; then
+            printf 'DALEEL_CLIPS_DIR=/tmp/clips\nIG_DALEEL_TOKEN=%s\nIG_DALEEL_USER_ID=%s\n' "$IG_DALEEL_TOKEN" "$IG_DALEEL_USER_ID" > .env
+            CMD="node instagram/med.ali.84/upload.mjs quran $NUM"
+          else
+            echo "$YT_QURANKARIM_CREDENTIALS" | base64 -d > youtube/QuranKarim-84/credentials.json
+            echo "$YT_QURANKARIM_TOKEN"       | base64 -d > youtube/QuranKarim-84/token.json
+            echo "DALEEL_CLIPS_DIR=/tmp/clips" > .env
+            CMD="node youtube/QuranKarim-84/upload.mjs quran $NUM"
+          fi
+          ok=0
+          for i in 1 2 3; do
+            if $CMD; then ok=1; break; fi
+            echo "Attempt $i failed"; [ $i -lt 3 ] && sleep $((i * 120))
+          done
+          [ $ok = 1 ]
+
+      - name: Record as published
+        if: steps.clip.outputs.SKIP == '0' && env.DRY_RUN != 'true'
+        run: |
+          node quran/pick.mjs --mark
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          git add quran/published.json
+          git commit -m "chore: quran $PLATFORM published"
+          git pull --rebase
+          git push
+
+      - name: Open an issue if publishing failed
+        if: failure()
+        run: |
+          TITLE="Quran $PLATFORM publish failed"
+          if [ -z "$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --title "$TITLE" --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Likely cause: expired token. See quran/README.md."
+          fi

@@ -135,8 +135,7 @@ async function main() {
 
   // Arabic voiceover
   const voicedPath = filePath.replace(/\.(mov|mp4)$/i, "_voiced.mp4");
-  console.log("  Adding Arabic voiceover...");
-  execSync(`python "${VOICE_SCRIPT}" ${clipNum + 1} "${filePath}" "${voicedPath}"`, { stdio: "inherit" });
+  if (campaignName === "daleel") execSync(`python "${VOICE_SCRIPT}" ${clipNum + 1} "${filePath}" "${voicedPath}"`, { stdio: "inherit" });
   const uploadPath = existsSync(voicedPath) ? voicedPath : filePath;
 
   const fileSize = statSync(uploadPath).size;

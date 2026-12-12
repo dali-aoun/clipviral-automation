@@ -75,8 +75,7 @@ async function main() {
   // Add Arabic voiceover (same script as Instagram Daleel)
   const voicedPath  = filePath.replace(/\.(mov|mp4)$/i, "_voiced.mp4");
   const voiceScript = join(__dirname, "../../instagram/med.ali.84/voiceover.py");
-  console.log("  Adding Arabic voiceover...");
-  execSync(`python "${voiceScript}" ${clipNum} "${filePath}" "${voicedPath}"`, { stdio: "inherit" });
+  if (campaignName === "daleel") execSync(`python "${voiceScript}" ${clipNum} "${filePath}" "${voicedPath}"`, { stdio: "inherit" });
   const uploadPath = existsSync(voicedPath) ? voicedPath : filePath;
   const uploadSize = statSync(uploadPath).size;
 
