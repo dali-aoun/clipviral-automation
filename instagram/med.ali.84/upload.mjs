@@ -80,7 +80,7 @@ async function uploadVideo(filePath) {
 }
 
 async function igPost(videoUrl, caption) {
-  const base = `${GRAPH}/${IG_USER_ID}`;
+  const base = GRAPH.includes("graph.instagram.com") ? `${GRAPH}/me` : `${GRAPH}/${IG_USER_ID}`; // IG Login tokens: "me" avoids a wrong account id
 
   console.log("  Creating Instagram container...");
   const cRes = await fetch(`${base}/media`, {
