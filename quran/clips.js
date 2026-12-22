@@ -419,5 +419,425 @@ export const CLIPS = [
       "surah",
       "coran"
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "file": "day29_call_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day29_call_en.mp4",
+    "caption": "You don't need an appointment to ask Allah\n\nGhafir 40:60\n\nWhat will you ask Him for today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "You don't need an appointment to ask Allah #Shorts",
+    "description": "You don't need an appointment to ask Allah\n\nGhafir 40:60\n\nWhat will you ask Him for today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "file": "day30_trial_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day30_trial_en.mp4",
+    "caption": "What to say when hardship strikes\n\nAl-Baqara 2:155-156\n\nWhat hardship are you carrying today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "What to say when hardship strikes #Shorts",
+    "description": "What to say when hardship strikes\n\nAl-Baqara 2:155-156\n\nWhat hardship are you carrying today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-04",
+    "file": "day31_change_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day31_change_en.mp4",
+    "caption": "Change begins from within\n\nAr-Ra'd 13:11\n\nWhat is one thing you will change this week?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Change begins from within #Shorts",
+    "description": "Change begins from within\n\nAr-Ra'd 13:11\n\nWhat is one thing you will change this week?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-05",
+    "file": "day32_yunus_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day32_yunus_en.mp4",
+    "caption": "The du'a of Yunus in the darkness\n\nAl-Anbiya 21:87\n\nSave this du'a for the day you need it.\n\n#quran #islam #reminder #surah #coran",
+    "title": "The du'a of Yunus in the darkness #Shorts",
+    "description": "The du'a of Yunus in the darkness\n\nAl-Anbiya 21:87\n\nSave this du'a for the day you need it.\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-06",
+    "file": "day33_sabr_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day33_sabr_en.mp4",
+    "caption": "Two things to turn to when life is heavy\n\nAl-Baqara 2:45\n\nWhich do you need more today: patience or prayer?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Two things to turn to when life is heavy #Shorts",
+    "description": "Two things to turn to when life is heavy\n\nAl-Baqara 2:45\n\nWhich do you need more today: patience or prayer?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-07",
+    "file": "day34_parents_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day34_parents_en.mp4",
+    "caption": "The du'a to say for your parents\n\nAl-Isra 17:23-24\n\nSend this to your parents, or say it for them.\n\n#quran #islam #reminder #surah #coran",
+    "title": "The du'a to say for your parents #Shorts",
+    "description": "The du'a to say for your parents\n\nAl-Isra 17:23-24\n\nSend this to your parents, or say it for them.\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-08",
+    "file": "day35_kahf46_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day35_kahf46_en.mp4",
+    "caption": "Friday reminder: what really lasts\n\nAl-Kahf 18:46\n\nDid you read Al-Kahf today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Friday reminder: what really lasts #Shorts",
+    "description": "Friday reminder: what really lasts\n\nAl-Kahf 18:46\n\nDid you read Al-Kahf today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-09",
+    "file": "day36_love_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day36_love_en.mp4",
+    "caption": "Love and mercy are a sign from Allah\n\nAr-Rum 30:21\n\nWho are you grateful for at home?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Love and mercy are a sign from Allah #Shorts",
+    "description": "Love and mercy are a sign from Allah\n\nAr-Rum 30:21\n\nWho are you grateful for at home?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-10",
+    "file": "day37_test_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day37_test_en.mp4",
+    "caption": "Why life and death were created\n\nAl-Mulk 67:2\n\nWhat deed will you improve today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Why life and death were created #Shorts",
+    "description": "Why life and death were created\n\nAl-Mulk 67:2\n\nWhat deed will you improve today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-11",
+    "file": "day38_adam_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day38_adam_en.mp4",
+    "caption": "The du'a of Adam after his mistake\n\nAl-A'raf 7:23\n\nHave you asked for forgiveness today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "The du'a of Adam after his mistake #Shorts",
+    "description": "The du'a of Adam after his mistake\n\nAl-A'raf 7:23\n\nHave you asked for forgiveness today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-12",
+    "file": "day39_musa_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day39_musa_en.mp4",
+    "caption": "The du'a of Musa when he had nothing\n\nAl-Qasas 28:24\n\nWhat are you in need of today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "The du'a of Musa when he had nothing #Shorts",
+    "description": "The du'a of Musa when he had nothing\n\nAl-Qasas 28:24\n\nWhat are you in need of today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-13",
+    "file": "day40_tawakkul_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day40_tawakkul_en.mp4",
+    "caption": "After you decide, do this\n\nAl-Imran 3:159\n\nWhat decision are you handing to Allah?\n\n#quran #islam #reminder #surah #coran",
+    "title": "After you decide, do this #Shorts",
+    "description": "After you decide, do this\n\nAl-Imran 3:159\n\nWhat decision are you handing to Allah?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-14",
+    "file": "day41_qadr_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day41_qadr_en.mp4",
+    "caption": "A night better than a thousand months\n\nAl-Qadr 97:1-5\n\nWhat will you do to meet it?\n\n#quran #islam #reminder #surah #coran",
+    "title": "A night better than a thousand months #Shorts",
+    "description": "A night better than a thousand months\n\nAl-Qadr 97:1-5\n\nWhat will you do to meet it?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-15",
+    "file": "day42_kahf28_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day42_kahf28_en.mp4",
+    "caption": "Friday reminder: stay with those who remember Allah\n\nAl-Kahf 18:28\n\nDid you read Al-Kahf today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Friday reminder: stay with those who remember Allah #Shorts",
+    "description": "Friday reminder: stay with those who remember Allah\n\nAl-Kahf 18:28\n\nDid you read Al-Kahf today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-16",
+    "file": "day43_heart_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day43_heart_en.mp4",
+    "caption": "A du'a to keep your heart steady\n\nAl-Imran 3:8\n\nSay it now, then save and share it.\n\n#quran #islam #reminder #surah #coran",
+    "title": "A du'a to keep your heart steady #Shorts",
+    "description": "A du'a to keep your heart steady\n\nAl-Imran 3:8\n\nSay it now, then save and share it.\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-17",
+    "file": "day44_tested_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day44_tested_en.mp4",
+    "caption": "Being tested does not mean being forgotten\n\nAl-Ankabut 29:2-3\n\nWhat test are you holding on through?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Being tested does not mean being forgotten #Shorts",
+    "description": "Being tested does not mean being forgotten\n\nAl-Ankabut 29:2-3\n\nWhat test are you holding on through?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-18",
+    "file": "day45_noble_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day45_noble_en.mp4",
+    "caption": "What makes a person truly noble\n\nAl-Hujurat 49:13\n\nWhich quality do you value most?\n\n#quran #islam #reminder #surah #coran",
+    "title": "What makes a person truly noble #Shorts",
+    "description": "What makes a person truly noble\n\nAl-Hujurat 49:13\n\nWhich quality do you value most?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-19",
+    "file": "day46_better_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day46_better_en.mp4",
+    "caption": "Answer harm with something better\n\nFussilat 41:34\n\nWho can you be kind to today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Answer harm with something better #Shorts",
+    "description": "Answer harm with something better\n\nFussilat 41:34\n\nWho can you be kind to today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-20",
+    "file": "day47_kun_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day47_kun_en.mp4",
+    "caption": "When Allah wants something, it simply is\n\nYa-Sin 36:82\n\nWhat are you waiting for Allah to bring?\n\n#quran #islam #reminder #surah #coran",
+    "title": "When Allah wants something, it simply is #Shorts",
+    "description": "When Allah wants something, it simply is\n\nYa-Sin 36:82\n\nWhat are you waiting for Allah to bring?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-21",
+    "file": "day48_shifa_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day48_shifa_en.mp4",
+    "caption": "The words of Ibrahim about healing\n\nAsh-Shu'ara 26:80\n\nWho needs this reminder today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "The words of Ibrahim about healing #Shorts",
+    "description": "The words of Ibrahim about healing\n\nAsh-Shu'ara 26:80\n\nWho needs this reminder today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-22",
+    "file": "day49_kahf23_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day49_kahf23_en.mp4",
+    "caption": "Friday reminder: never forget to say Insha'Allah\n\nAl-Kahf 18:23-24\n\nDid you read Al-Kahf today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Friday reminder: never forget to say Insha'Allah #Shorts",
+    "description": "Friday reminder: never forget to say Insha'Allah\n\nAl-Kahf 18:23-24\n\nDid you read Al-Kahf today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-23",
+    "file": "day50_salawat_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day50_salawat_en.mp4",
+    "caption": "A command from Allah and His angels\n\nAl-Ahzab 33:56\n\nWill you send blessings on the Prophet now?\n\n#quran #islam #reminder #surah #coran",
+    "title": "A command from Allah and His angels #Shorts",
+    "description": "A command from Allah and His angels\n\nAl-Ahzab 33:56\n\nWill you send blessings on the Prophet now?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-24",
+    "file": "day51_eyes_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day51_eyes_en.mp4",
+    "caption": "You are under His watchful eye\n\nAt-Tur 52:48\n\nWhat worry can you leave with Him?\n\n#quran #islam #reminder #surah #coran",
+    "title": "You are under His watchful eye #Shorts",
+    "description": "You are under His watchful eye\n\nAt-Tur 52:48\n\nWhat worry can you leave with Him?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-25",
+    "file": "day52_nasr_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day52_nasr_en.mp4",
+    "caption": "What to say when success comes\n\nAn-Nasr 110:1-3\n\nWhat blessing will you thank Him for?\n\n#quran #islam #reminder #surah #coran",
+    "title": "What to say when success comes #Shorts",
+    "description": "What to say when success comes\n\nAn-Nasr 110:1-3\n\nWhat blessing will you thank Him for?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-26",
+    "file": "day53_kawthar_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day53_kawthar_en.mp4",
+    "caption": "Three verses with a big promise\n\nAl-Kawthar 108:1-3\n\nDo you know what Al-Kawthar means?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Three verses with a big promise #Shorts",
+    "description": "Three verses with a big promise\n\nAl-Kawthar 108:1-3\n\nDo you know what Al-Kawthar means?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-27",
+    "file": "day54_read_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day54_read_en.mp4",
+    "caption": "The first words ever revealed\n\nAl-Alaq 96:1-5\n\nWhat will you learn today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "The first words ever revealed #Shorts",
+    "description": "The first words ever revealed\n\nAl-Alaq 96:1-5\n\nWhat will you learn today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-28",
+    "file": "day55_luqman_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day55_luqman_en.mp4",
+    "caption": "Advice from a father to his son\n\nLuqman 31:17\n\nWhat advice from your parents stays with you?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Advice from a father to his son #Shorts",
+    "description": "Advice from a father to his son\n\nLuqman 31:17\n\nWhat advice from your parents stays with you?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
+  },
+  {
+    "date": "2027-01-29",
+    "file": "day56_kahf107_en.mp4",
+    "url": "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/day56_kahf107_en.mp4",
+    "caption": "Friday reminder: the reward of the believers\n\nAl-Kahf 18:107-108\n\nDid you read Al-Kahf today?\n\n#quran #islam #reminder #surah #coran",
+    "title": "Friday reminder: the reward of the believers #Shorts",
+    "description": "Friday reminder: the reward of the believers\n\nAl-Kahf 18:107-108\n\nDid you read Al-Kahf today?\n\n#quran #islam #reminder #surah #coran",
+    "tags": [
+      "quran",
+      "islam",
+      "reminder",
+      "surah",
+      "coran"
+    ]
   }
 ];

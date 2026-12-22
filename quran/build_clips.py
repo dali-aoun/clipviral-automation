@@ -5,7 +5,7 @@ RAW = "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/"
 TAGS = "#quran #islam #reminder #surah #coran"
 
 posts = []
-for n in ("posts_en.json", "posts_en2.json"):
+for n in ("posts_en.json", "posts_en2.json", "posts_en3.json"):
     with open(f"{QK}\\{n}", encoding="utf-8") as f:
         posts += json.load(f)
 
