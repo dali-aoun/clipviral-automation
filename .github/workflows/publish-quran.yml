@@ -6,8 +6,8 @@ name: Quran verse clip (daily, Instagram + YouTube)
 # main run already published (quran/published.json), and publishes the missed clip when it did not.
 on:
   schedule:
-    - cron: '0 9 * * *'    # Instagram main (10:00)
-    - cron: '0 12 * * *'   # Instagram backup (13:00)
+    - cron: '0 17 * * *'   # Instagram main (18:00, followers' most active time)
+    - cron: '0 20 * * *'   # Instagram backup (21:00)
     - cron: '0 15 * * *'   # YouTube main (16:00)
     - cron: '0 18 * * *'   # YouTube backup (19:00)
   workflow_dispatch:
@@ -53,7 +53,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then P="${{ inputs.platform }}"
           else case "${{ github.event.schedule }}" in
-            "0 9 * * *"|"0 12 * * *") P=ig ;; *) P=yt ;; esac
+            "0 17 * * *"|"0 20 * * *") P=ig ;; *) P=yt ;; esac
           fi
           echo "PLATFORM=$P" >> "$GITHUB_ENV"
 
@@ -65,7 +65,10 @@ jobs:
         if: steps.clip.outputs.SKIP == '0'
         run: |
           mkdir -p /tmp/clips
-          curl -fL --retry 3 -o "/tmp/clips/${{ steps.clip.outputs.FILE }}" "${{ steps.clip.outputs.URL }}"
+          F="${{ steps.clip.outputs.FILE }}"; U="${{ steps.clip.outputs.URL }}"
+          # YouTube gets the variant without the reciter's audio (Content ID claims), saved under the normal name
+          if [ "$PLATFORM" = "yt" ] && curl -fL --retry 3 -o "/tmp/clips/$F" "${U%.mp4}_yt.mp4"; then echo "using the _yt variant"
+          else curl -fL --retry 3 -o "/tmp/clips/$F" "$U"; fi
 
       - name: Publish (3 attempts, waits 2 then 4 minutes between them)
         if: steps.clip.outputs.SKIP == '0' && env.DRY_RUN != 'true'
