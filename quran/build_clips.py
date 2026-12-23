@@ -1,5 +1,5 @@
 """Generate quran/clips.js from the verse posts (run once, then commit clips.js)."""
-import json, sys
+import json, sys, re
 QK = r"C:\Users\DALI\qk"
 RAW = "https://raw.githubusercontent.com/dali-aoun/quran-karim-media/main/"
 TAGS = "#quran #islam #reminder #surah #coran"
@@ -9,8 +9,26 @@ for n in ("posts_en.json", "posts_en2.json", "posts_en3.json"):
     with open(f"{QK}\\{n}", encoding="utf-8") as f:
         posts += json.load(f)
 
+# Arabic-first clips (from 2026-12-24) replace the English ones of the same date
+AR_TAGS = "#القرآن_الكريم #قرآن #تلاوة #تذكير #إسلام"
+ar = {}
+with open(f"{QK}\\posts_ar.json", encoding="utf-8") as f:
+    for p in json.load(f):
+        ar[p["date"]] = p
+
 clips = []
 for p in sorted(posts, key=lambda x: x["date"]):
+    if p["date"] in ar:
+        a = ar[p["date"]]
+        a = {**a, "ref_ar": re.sub(r"[\u064B-\u0652\u0670]", "", a["ref_ar"]).replace("\u0671", "\u0627")}
+        caption = f"{a['hook']}\n\n{a['ref_ar']}\n\n{a['question']}\n\n{AR_TAGS}"
+        clips.append({
+            "date": a["date"], "file": a["file"], "url": RAW + a["file"],
+            "caption": caption, "title": f"{a['hook']} #Shorts",
+            "description": caption,
+            "tags": ["القرآن_الكريم", "قرآن", "تلاوة", "تذكير", "إسلام"],
+        })
+        continue
     hook = p.get("hook_en") or p["hook"]
     q = p.get("question_en") or p["question"]
     caption = f"{hook}\n\n{p['ref']}\n\n{q}\n\n{TAGS}"
