@@ -22,6 +22,14 @@ if (process.argv.includes("--mark")) {
   process.exit(0);
 }
 
+// GitHub's own cron can run hours late, even after midnight, and would then post tomorrow's clip at night.
+// A scheduled (non-dispatch) run only publishes inside its platform's evening window; Cloudflare dispatches are on time.
+if (process.env.GITHUB_EVENT_NAME === "schedule") {
+  const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Zurich", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+  const [from, to] = platform === "ig" ? [18, 22] : [16, 20];
+  if (h < from || h > to) { console.log("SKIP=1"); process.exit(0); }
+}
+
 const i = CLIPS.findIndex(c => c.date === today);
 if (i < 0 || state[today]?.[platform]) { console.log("SKIP=1"); process.exit(0); }
 
